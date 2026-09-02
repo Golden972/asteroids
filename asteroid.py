@@ -10,11 +10,11 @@ class Asteroid(CircleShape):
 
     def draw(self, screen) -> None:
         _ = pygame.draw.circle(
-            screen,
-            "white",
-            self.position,
-            self.radius,
-            LINE_WIDTH,
+                screen,
+                "white",
+                self.position,
+                self.radius,
+                LINE_WIDTH,
         )
 
     def update(self, dt) -> None:
