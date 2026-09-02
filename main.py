@@ -5,6 +5,7 @@ from constants import (
     SCREEN_WIDTH,
 )
 from logger import log_state
+from player import Player
 
 
 def main():
@@ -15,6 +16,9 @@ def main():
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     game_clock = pygame.time.Clock()
     dt = 0.0
+    start_x = SCREEN_WIDTH / 2
+    start_y = SCREEN_HEIGHT /2
+    player = Player(start_x, start_y)
 
     while True:
         dt = game_clock.tick(60) / 1000
@@ -23,6 +27,7 @@ def main():
             if event.type == pygame.QUIT:
                 return
         _ = screen.fill("black")
+        player.draw(screen)
         pygame.display.flip()
 
 
