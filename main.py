@@ -20,12 +20,14 @@ def main():
     start_y = SCREEN_HEIGHT /2
     player = Player(start_x, start_y)
 
+    # Game loop
     while True:
         dt = game_clock.tick(60) / 1000
         log_state()
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
+        player.update(dt)
         _ = screen.fill("black")
         player.draw(screen)
         pygame.display.flip()
